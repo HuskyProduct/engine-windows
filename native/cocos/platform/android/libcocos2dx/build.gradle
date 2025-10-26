@@ -1,0 +1,45 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.cocos.lib'
+    ndkVersion and.ndkVersion
+    buildToolsVersion and.buildToolsVersion
+    compileSdkVersion and.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion and.defaultConfig.minSdkVersion
+        targetSdkVersion and.defaultConfig.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+
+    buildFeatures {
+        // 从AGP 8.0开始，默认不生成BuildConfig，但是一些插件（如：StringFog）会依赖此配置，所以还是开启生成BuildConfig配置
+        buildConfig = true
+        viewBinding = true
+    }
+
+    sourceSets.main {
+        aidl.srcDir "../java/src"
+        java.srcDirs = ["../java/src"]
+        manifest.srcFile "AndroidManifest.xml"
+    }
+
+    buildDir = new File(rootProject.buildDir, project.name)
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility and.compileOptions.sourceCompatibility
+        targetCompatibility and.compileOptions.targetCompatibility
+    }
+}
+
+dependencies {
+    api fileTree(include: ['*.jar'], dir: '../java/libs')
+}
